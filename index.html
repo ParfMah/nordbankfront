@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NordBank – Ihr digitales Konto für das moderne Leben. Sofortige Überweisungen, smarte Budgetplanung und mehr."/>
+  <title>NordBank — Ihr smartes Konto</title>
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/main.css"/>
+
+  <style>
+    /* ── Variables locales ── */
+    :root {
+      --nav-h: 70px;
+    }
+
+    /* ══ NAVIGATION ══ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: rgba(6, 11, 22, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      padding: 0 60px;
+      gap: 0;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--grad);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+    }
+    .nav-logo-name {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Liens navigation */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text2);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .nav-link:hover { color: var(--text); }
+
+    /* Boutons nav */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ══ HERO ══ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--nav-h) + 60px) 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Grille de fond décorative */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 214, 143, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 214, 143, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Halos lumineux */
+    .hero-halo-1 {
+      position: absolute;
+      top: 15%;
+      left: 10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0, 214, 143, 0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-halo-2 {
+      position: absolute;
+      bottom: 10%;
+      right: 5%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Texte hero gauche */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(0, 214, 143, 0.1);
+      border: 1px solid rgba(0, 214, 143, 0.2);
+      border-radius: var(--r-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--mint);
+      margin-bottom: 24px;
+    }
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--mint);
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text2);
+      line-height: 1.8;
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-trust-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-trust-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-trust-val {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-trust-lbl {
+      font-size: 0.72rem;
+      color: var(--text3);
+      margin-top: 1px;
+    }
+    .hero-trust-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+    }
+
+    /* Carte mockup droite */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    /* Carte bancaire */
+    .bank-card {
+      background: linear-gradient(135deg, #0d1f38 0%, #162b4d 100%);
+      border: 1px solid rgba(0, 214, 143, 0.2);
+      border-radius: 20px;
+      padding: 28px 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .bank-card::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(0,214,143,0.15) 0%, transparent 65%);
+    }
+    .bank-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+    .bank-card-logo {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .bank-card-chip {
+      width: 40px;
+      height: 30px;
+      background: linear-gradient(135deg, #f0a500, #ffd166);
+      border-radius: 6px;
+      opacity: 0.9;
+    }
+    .bank-card-number {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 22px;
+    }
+    .bank-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .bank-card-holder {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .bank-card-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      margin-top: 3px;
+    }
+    .bank-card-exp-label {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .bank-card-exp {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* Cartes de statistiques mini */
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .hero-stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 18px 20px;
+      transition: var(--transition);
+    }
+    .hero-stat-card:hover {
+      border-color: rgba(0,214,143,0.2);
+    }
+    .hero-stat-icon {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .hero-stat-val {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .hero-stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text2);
+    }
+
+    /* Notification flottante */
+    .hero-notif {
+      position: absolute;
+      top: -12px;
+      right: -20px;
+      background: var(--surf);
+      border: 1px solid rgba(0,214,143,0.25);
+      border-radius: var(--r-md);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      animation: float 3s ease-in-out infinite;
+      max-width: 200px;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+    .notif-icon { font-size: 1.1rem; }
+    .notif-text-title { font-size: 0.78rem; font-weight: 700; color: var(--mint); }
+    .notif-text-sub   { font-size: 0.7rem; color: var(--text2); }
+
+    /* ══ SECTION FONCTIONNALITÉS ══ */
+    .section {
+      padding: 90px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      background: rgba(255, 184, 0, 0.1);
+      border: 1px solid rgba(255, 184, 0, 0.2);
+      border-radius: var(--r-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text2);
+      line-height: 1.7;
+      max-width: 540px;
+      margin-bottom: 52px;
+    }
+
+    /* Grille de fonctionnalités */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      transition: var(--transition-slow);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--grad-card);
+      opacity: 0;
+      transition: var(--transition-slow);
+    }
+    .feature-card:hover {
+      border-color: rgba(0, 214, 143, 0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .icon-bg-mint   { background: rgba(0, 214, 143, 0.12); }
+    .icon-bg-gold   { background: rgba(255, 184, 0, 0.12); }
+    .icon-bg-blue   { background: rgba(37, 99, 235, 0.12); }
+    .icon-bg-pink   { background: rgba(255, 77, 109, 0.12); }
+    .icon-bg-purple { background: rgba(139, 92, 246, 0.12); }
+
+    .feature-card-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .feature-card-text {
+      font-size: 0.875rem;
+      color: var(--text2);
+      line-height: 1.65;
+      position: relative;
+    }
+
+    /* ══ SECTION SÉCURITÉ ══ */
+    .security-section {
+      padding: 90px 60px;
+      background: var(--surf);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .security-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .security-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .security-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .security-check {
+      width: 24px;
+      height: 24px;
+      background: rgba(0, 214, 143, 0.12);
+      border: 1px solid rgba(0, 214, 143, 0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--mint);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .security-text-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .security-text-sub { font-size: 0.82rem; color: var(--text2); }
+
+    /* Panneau sécurité droite */
+    .security-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 30px;
+    }
+    .security-panel-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .security-metric {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .security-metric:last-child { border-bottom: none; }
+    .security-metric-label {
+      font-size: 0.84rem;
+      color: var(--text2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .security-metric-value {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* ══ SECTION TARIFS ══ */
+    .pricing-section {
+      padding: 90px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: 20px;
+      margin-top: 50px;
+      text-align: left;
+    }
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 30px;
+      position: relative;
+      transition: var(--transition);
+    }
+    .pricing-card.featured {
+      border-color: rgba(0, 214, 143, 0.35);
+      background: linear-gradient(160deg, var(--card) 0%, rgba(0,214,143,0.04) 100%);
+      transform: scale(1.03);
+    }
+    .pricing-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 16px;
+      background: var(--grad);
+      border-radius: var(--r-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .pricing-plan {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .pricing-price {
+      font-family: 'Sora', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .pricing-period { font-size: 0.82rem; color: var(--text2); margin-bottom: 24px; }
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .pricing-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text2);
+    }
+    .pricing-feature-check { color: var(--mint); font-size: 0.9rem; }
+
+    /* ══ FAQ ══ */
+    .faq-section {
+      padding: 90px 60px;
+      background: var(--surf);
+      border-top: 1px solid var(--border);
+    }
+    .faq-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .faq-question:hover { color: var(--mint); }
+    .faq-arrow {
+      font-size: 0.75rem;
+      transition: var(--transition);
+      color: var(--text2);
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); color: var(--mint); }
+    .faq-answer {
+      font-size: 0.875rem;
+      color: var(--text2);
+      line-height: 1.75;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding-bottom: 20px;
+    }
+
+    /* ══ CTA FINAL ══ */
+    .cta-section {
+      padding: 90px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(0,214,143,0.07) 0%, transparent 65%);
+    }
+    .cta-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .cta-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .cta-sub {
+      font-size: 1rem;
+      color: var(--text2);
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background: var(--surf);
+      border-top: 1px solid var(--border);
+      padding: 48px 60px 28px;
+    }
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .footer-brand-name {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .footer-brand-desc {
+      font-size: 0.83rem;
+      color: var(--text2);
+      line-height: 1.7;
+      max-width: 260px;
+    }
+    .footer-col-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 0.84rem;
+      color: var(--text2);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .footer-links a:hover { color: var(--mint); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy { font-size: 0.78rem; color: var(--text3); }
+
+    /* ══ RESPONSIVE LANDING ══ */
+    @media (max-width: 1024px) {
+      .navbar { padding: 0 32px; }
+      .hero { padding: calc(var(--nav-h) + 40px) 32px 60px; }
+      .hero-inner { gap: 40px; }
+      .section { padding: 70px 32px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .security-section { padding: 70px 32px; }
+      .pricing-section { padding: 70px 32px; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin: 50px auto 0; }
+      .pricing-card.featured { transform: none; }
+      .faq-section { padding: 70px 32px; }
+      .cta-section { padding: 70px 32px; }
+      footer { padding: 40px 32px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-title { font-size: 2.2rem; }
+      .section-title { font-size: 1.8rem; }
+      .security-inner { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══ -->
+<nav class="navbar" id="navbar">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">N</div>
+    <span class="nav-logo-name">NordBank</span>
+  </a>
+  <div class="nav-links">
+    <a href="#features"  class="nav-link">Funktionen</a>
+    <a href="#security"  class="nav-link">Sicherheit</a>
+    <a href="#pricing"   class="nav-link">Konten</a>
+    <a href="#faq"       class="nav-link">FAQ</a>
+  </div>
+  <div class="nav-actions">
+    <a href="login.html"    class="btn btn-outline btn-sm">Anmelden</a>
+    <a href="register.html" class="btn btn-primary btn-sm">Konto eröffnen</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="hero">
+  <div class="hero-halo-1"></div>
+  <div class="hero-halo-2"></div>
+
+  <div class="hero-inner">
+    <!-- Texte gauche -->
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Ihr Konto ist in 3 Minuten eröffnet
+      </div>
+      <h1 class="hero-title">
+        Banking, das
+        <span class="text-grad">einfach funktioniert.</span>
+      </h1>
+      <p class="hero-sub">
+        NordBank ist Ihr smartes Digitalkonto — mit Sofortüberweisungen, IBAN, Kreditkarte, 2FA-Schutz und mehr. Alles in einer App. Keine versteckten Gebühren.
+      </p>
+      <div class="hero-cta">
+        <a href="register.html" class="btn btn-primary btn-lg">
+          Jetzt kostenlos starten →
+        </a>
+        <a href="#features" class="btn btn-outline btn-lg">
+          Mehr erfahren
+        </a>
+      </div>
+
+      <div class="hero-trust-row">
+        <div class="hero-trust-item">
+          <span class="hero-trust-val">12.000+</span>
+          <span class="hero-trust-lbl">Aktive Kunden</span>
+        </div>
+        <div class="hero-trust-divider"></div>
+        <div class="hero-trust-item">
+          <span class="hero-trust-val">€ 0</span>
+          <span class="hero-trust-lbl">Kontoführungsgebühr</span>
+        </div>
+        <div class="hero-trust-divider"></div>
+        <div class="hero-trust-item">
+          <span class="hero-trust-val">99,9%</span>
+          <span class="hero-trust-lbl">Verfügbarkeit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visuel droit -->
+    <div class="hero-visual">
+      <!-- Notification flottante -->
+      <div class="hero-notif">
+        <span class="notif-icon">💸</span>
+        <div>
+          <div class="notif-text-title">+2.400,00 €</div>
+          <div class="notif-text-sub">Überweisung eingegangen</div>
+        </div>
+      </div>
+
+      <!-- Carte bancaire -->
+      <div class="bank-card">
+        <div class="bank-card-top">
+          <div class="bank-card-logo">NordBank</div>
+          <div class="bank-card-chip"></div>
+        </div>
+        <div class="bank-card-number">•••• •••• •••• 4892</div>
+        <div class="bank-card-bottom">
+          <div>
+            <div class="bank-card-holder">Karteninhaber</div>
+            <div class="bank-card-name">Max Mustermann</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="bank-card-exp-label">Gültig bis</div>
+            <div class="bank-card-exp">12/28</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini statistiques -->
+      <div class="hero-stats-row">
+        <div class="hero-stat-card">
+          <div class="hero-stat-icon">📈</div>
+          <div class="hero-stat-val text-grad">+18,4%</div>
+          <div class="hero-stat-lbl">Wachstum diesen Monat</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-icon">🔒</div>
+          <div class="hero-stat-val">2FA</div>
+          <div class="hero-stat-lbl">Konto geschützt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION FONCTIONNALITÉS ══ -->
+<section class="section" id="features">
+  <div class="section-badge">Funktionen</div>
+  <h2 class="section-title">
+    Alles, was Sie für Ihr<br/>
+    <span class="text-grad">Finanzleben brauchen</span>
+  </h2>
+  <p class="section-sub">
+    Von der Sofortüberweisung bis zum Ratenkredit — NordBank vereint alle Banking-Funktionen in einer eleganten Oberfläche.
+  </p>
+
+  <div class="features-grid">
+    <!-- Carte 1 -->
+    <div class="feature-card">
+      <div class="feature-card-icon icon-bg-mint">⚡</div>
+      <div class="feature-card-title">Sofortüberweisungen</div>
+      <p class="feature-card-text">Überweisen Sie Geld in Echtzeit an jeden NordBank-Nutzer — rund um die Uhr, ohne Wartezeiten.</p>
+    </div>
+    <!-- Carte 2 -->
+    <div class="feature-card">
+      <div class="feature-card-icon icon-bg-gold">📋</div>
+      <div class="feature-card-title">Kontoauszüge als PDF</div>
+      <p class="feature-card-text">Laden Sie Ihre Kontoauszüge jederzeit als professionelles PDF herunter — ideal für Steuererklärungen und Nachweise.</p>
+    </div>
+    <!-- Carte 3 -->
+    <div class="feature-card">
+      <div class="feature-card-icon icon-bg-blue">🔄</div>
+      <div class="feature-card-title">Daueraufträge</div>
+      <p class="feature-card-text">Richten Sie wiederkehrende Zahlungen ein — täglich, wöchentlich oder monatlich, vollautomatisch.</p>
+    </div>
+    <!-- Carte 4 -->
+    <div class="feature-card">
+      <div class="feature-card-icon icon-bg-pink">🏦</div>
+      <div class="feature-card-title">Sofortkredite</div>
+      <p class="feature-card-text">Beantragen Sie einen Kredit direkt in der App. Schnelle Entscheidung, faire Konditionen — kein Papierkram.</p>
+    </div>
+    <!-- Carte 5 -->
+    <div class="feature-card">
+      <div class="feature-card-icon icon-bg-purple">🛡️</div>
+      <div class="feature-card-title">Zwei-Faktor-Authentifizierung</div>
+      <p class="feature-card-text">Maximale Sicherheit mit TOTP-2FA. Ihr Konto bleibt selbst bei gestohlenem Passwort geschützt.</p>
+    </div>
+    <!-- Carte 6 -->
+    <div class="feature-card">
+      <div class="feature-card-icon icon-bg-mint">💳</div>
+      <div class="feature-card-title">Einzahlung per Stripe</div>
+      <p class="feature-card-text">Laden Sie Ihr Konto sofort mit Kreditkarte oder SEPA auf — sicher verschlüsselt über Stripe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION SÉCURITÉ ══ -->
+<section class="security-section" id="security">
+  <div class="security-inner">
+    <div>
+      <div class="section-badge" style="background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.2);color:var(--blue-light);">Sicherheit</div>
+      <h2 class="section-title" style="max-width:420px;">
+        Ihr Geld.<br/>
+        <span class="text-grad">Sicher wie ein Tresor.</span>
+      </h2>
+      <ul class="security-list">
+        <li class="security-item">
+          <div class="security-check">✓</div>
+          <div>
+            <div class="security-text-title">Ende-zu-Ende-Verschlüsselung</div>
+            <div class="security-text-sub">Alle Daten werden mit AES-256 verschlüsselt übertragen und gespeichert.</div>
+          </div>
+        </li>
+        <li class="security-item">
+          <div class="security-check">✓</div>
+          <div>
+            <div class="security-text-title">TOTP-Zwei-Faktor-Authentifizierung</div>
+            <div class="security-text-sub">Zusätzlicher Schutz durch zeitbasierte Einmalpasswörter (Google Authenticator kompatibel).</div>
+          </div>
+        </li>
+        <li class="security-item">
+          <div class="security-check">✓</div>
+          <div>
+            <div class="security-text-title">JWT-Token mit automatischer Erneuerung</div>
+            <div class="security-text-sub">Sichere, kurzlebige Zugriffstoken mit automatischem Refresh-Mechanismus.</div>
+          </div>
+        </li>
+        <li class="security-item">
+          <div class="security-check">✓</div>
+          <div>
+            <div class="security-text-title">Vollständiges Aktivitätsprotokoll</div>
+            <div class="security-text-sub">Jede Aktion wird protokolliert — Transparenz und Nachvollziehbarkeit garantiert.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <div class="security-panel">
+        <div class="security-panel-title">🔐 Sicherheitsstatus Ihres Kontos</div>
+        <div class="security-metric">
+          <span class="security-metric-label">🔒 Verbindung</span>
+          <span class="security-metric-value" style="color:var(--mint);">SSL/TLS aktiv</span>
+        </div>
+        <div class="security-metric">
+          <span class="security-metric-label">🛡️ 2FA-Schutz</span>
+          <span class="security-metric-value" style="color:var(--mint);">Verfügbar</span>
+        </div>
+        <div class="security-metric">
+          <span class="security-metric-label">📧 E-Mail-Verifizierung</span>
+          <span class="security-metric-value" style="color:var(--mint);">Aktiv</span>
+        </div>
+        <div class="security-metric">
+          <span class="security-metric-label">📋 Aktivitätslog</span>
+          <span class="security-metric-value" style="color:var(--mint);">Vollständig</span>
+        </div>
+        <div class="security-metric">
+          <span class="security-metric-label">💳 Zahlungsanbieter</span>
+          <span class="security-metric-value" style="color:var(--gold);">Stripe (PCI DSS)</span>
+        </div>
+        <div class="security-metric">
+          <span class="security-metric-label">🏦 Datenverschlüsselung</span>
+          <span class="security-metric-value" style="color:var(--mint);">AES-256</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION TARIFS ══ -->
+<section class="pricing-section" id="pricing">
+  <div class="section-badge">Kontomodelle</div>
+  <h2 class="section-title">Wählen Sie Ihr Konto</h2>
+  <p class="section-sub" style="margin:12px auto 0;">Einfach, transparent, fair — keine versteckten Gebühren.</p>
+
+  <div class="pricing-grid">
+    <!-- Plan Basis -->
+    <div class="pricing-card">
+      <div class="pricing-plan">Basis</div>
+      <div class="pricing-price">€ 0</div>
+      <div class="pricing-period">Kostenlos für immer</div>
+      <ul class="pricing-features">
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Deutsches IBAN</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Sofortüberweisungen</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Kontoauszüge (PDF)</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>2FA-Schutz</li>
+        <li class="pricing-feature" style="color:var(--text3);"><span>—</span>Daueraufträge</li>
+        <li class="pricing-feature" style="color:var(--text3);"><span>—</span>Sofortkredite</li>
+      </ul>
+      <a href="register.html" class="btn btn-outline btn-full">Jetzt starten</a>
+    </div>
+
+    <!-- Plan Plus (mis en avant) -->
+    <div class="pricing-card featured">
+      <div class="pricing-badge">⭐ Empfohlen</div>
+      <div class="pricing-plan">Plus</div>
+      <div class="pricing-price text-grad">€ 4,99</div>
+      <div class="pricing-period">pro Monat</div>
+      <ul class="pricing-features">
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Alles aus Basis</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Unbegrenzte Daueraufträge</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Sofortkredite bis € 10.000</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Stripe-Einzahlungen</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Prioritäts-Support</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Erweiterte Auswertungen</li>
+      </ul>
+      <a href="register.html" class="btn btn-primary btn-full">Plus aktivieren</a>
+    </div>
+
+    <!-- Plan Business -->
+    <div class="pricing-card">
+      <div class="pricing-plan">Business</div>
+      <div class="pricing-price">€ 14,99</div>
+      <div class="pricing-period">pro Monat</div>
+      <ul class="pricing-features">
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Alles aus Plus</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Multi-IBAN</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>API-Zugang</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Teamverwaltung</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>Dedizierter Berater</li>
+        <li class="pricing-feature"><span class="pricing-feature-check">✓</span>SLA 99,9%</li>
+      </ul>
+      <a href="register.html" class="btn btn-outline btn-full">Business wählen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div style="text-align:center; margin-bottom:44px;">
+      <div class="section-badge">FAQ</div>
+      <h2 class="section-title">Häufig gestellte Fragen</h2>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Ist NordBank wirklich kostenlos?
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-answer">
+        Ja, das Basiskonto von NordBank ist komplett kostenlos — ohne versteckte Gebühren. Sie erhalten eine deutsche IBAN, können Überweisungen tätigen und Kontoauszüge herunterladen. Für erweiterte Funktionen bieten wir unsere Plus- und Business-Pläne an.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Wie sicher ist mein Konto bei NordBank?
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-answer">
+        Ihre Sicherheit hat bei uns höchste Priorität. Wir verwenden AES-256-Verschlüsselung, JWT-Token-Authentifizierung mit kurzem Ablaufdatum und optional eine Zwei-Faktor-Authentifizierung (TOTP). Zahlungen werden über Stripe abgewickelt, der nach PCI DSS Level 1 zertifiziert ist.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Wie lange dauert die Kontoeröffnung?
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-answer">
+        Die Registrierung dauert weniger als 3 Minuten. Füllen Sie einfach das Formular aus, bestätigen Sie Ihre E-Mail-Adresse — und schon ist Ihr Konto aktiv. Keine Wartezeit, kein Papierkram.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Kann ich Geld einzahlen und abheben?
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-answer">
+        Sie können Ihr Konto jederzeit per Kreditkarte oder SEPA-Lastschrift über Stripe aufladen. Überweisungen an andere NordBank-Nutzer sind sofort verfügbar. Für weitere Fragen steht Ihnen unser Support-Team zur Verfügung.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Was ist ein Dauerauftrag und wie richte ich ihn ein?
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-answer">
+        Ein Dauerauftrag ist eine automatisch wiederkehrende Überweisung — z. B. für Miete oder Abonnements. Sie richten ihn einfach in Ihrem Dashboard ein: Empfänger, Betrag und Häufigkeit (täglich, wöchentlich, monatlich) — fertig!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-title">
+      Bereit für Ihr<br/>
+      <span class="text-grad">smartes Konto?</span>
+    </h2>
+    <p class="cta-sub">
+      Schließen Sie sich über 12.000 zufriedenen Kunden an. Kostenlos starten, jederzeit kündigen — ganz ohne Risiko.
+    </p>
+    <div class="cta-actions">
+      <a href="register.html" class="btn btn-primary btn-lg">Konto jetzt eröffnen →</a>
+      <a href="login.html"    class="btn btn-outline btn-lg">Anmelden</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">NordBank</div>
+      <p class="footer-brand-desc">Ihr digitales Bankkonto — einfach, sicher und transparent. Gegründet 2024 in Deutschland.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Produkt</div>
+      <ul class="footer-links">
+        <li><a href="#features">Funktionen</a></li>
+        <li><a href="#security">Sicherheit</a></li>
+        <li><a href="#pricing">Kontomodelle</a></li>
+        <li><a href="register.html">Konto eröffnen</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Rechtliches</div>
+      <ul class="footer-links">
+        <li><a href="#">Datenschutz</a></li>
+        <li><a href="#">AGB</a></li>
+        <li><a href="#">Impressum</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#">Kontakt</a></li>
+        <li><a href="login.html">Anmelden</a></li>
+        <li><a href="#">Status</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 NordBank GmbH. Alle Rechte vorbehalten.</p>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <span class="badge badge-success" style="font-size:.65rem;">🟢 Alle Systeme stabil</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="js/config.js"></script>
+<script>
+  /* ── Opacité de la navbar au scroll ── */
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 30) {
+      nav.style.background = 'rgba(6, 11, 22, 0.97)';
+    } else {
+      nav.style.background = 'rgba(6, 11, 22, 0.85)';
+    }
+  });
+
+  /* ── Défilement fluide des ancres ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  /* ── Toggle FAQ ── */
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+
+  /* ── Rediriger si déjà connecté ── */
+  if (Auth.isLoggedIn()) {
+    /* L'utilisateur est déjà connecté, on peut le rediriger */
+  }
+</script>
+</body>
+</html>

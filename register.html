@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Konto eröffnen — NordBank</title>
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body>
+
+<div class="auth-page">
+
+  <!-- ══ PANNEAU GAUCHE (visuel) ══ -->
+  <div class="auth-visual">
+    <div class="auth-halo-bottom"></div>
+
+    <!-- Logo -->
+    <a href="index.html" class="auth-logo">
+      <div class="auth-logo-icon">N</div>
+      <span class="auth-logo-text">NordBank</span>
+    </a>
+
+    <!-- Contenu central -->
+    <div class="auth-visual-content">
+      <h2 class="auth-visual-headline">
+        In 3 Minuten zu<br/>
+        <span class="text-grad">Ihrem Konto.</span>
+      </h2>
+      <p class="auth-visual-sub">
+        Eröffnen Sie Ihr kostenloses NordBank-Konto und genießen Sie alle Funktionen eines modernen Digitalkontos — sofort und ohne Papierkram.
+      </p>
+
+      <div class="auth-features">
+        <div class="auth-feature-item">
+          <div class="feature-icon-wrap icon-wrap-mint">🇩🇪</div>
+          <div>
+            <div class="feature-text-title">Deutsche IBAN</div>
+            <div class="feature-text-sub">Sofort aktiv nach Registrierung</div>
+          </div>
+        </div>
+        <div class="auth-feature-item">
+          <div class="feature-icon-wrap icon-wrap-gold">💶</div>
+          <div>
+            <div class="feature-text-title">Keine Kontogebühren</div>
+            <div class="feature-text-sub">Kostenlos für immer — kein Kleingedrucktes</div>
+          </div>
+        </div>
+        <div class="auth-feature-item">
+          <div class="feature-icon-wrap icon-wrap-blue">📧</div>
+          <div>
+            <div class="feature-text-title">E-Mail-Benachrichtigungen</div>
+            <div class="feature-text-sub">Für jede Transaktion in Echtzeit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats de confiance -->
+    <div class="auth-trust">
+      <div class="trust-item">
+        <span class="trust-value">3 Min.</span>
+        <span class="trust-label">Anmeldedauer</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-value">€ 0</span>
+        <span class="trust-label">Startgebühr</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-value">100%</span>
+        <span class="trust-label">Online</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANNEAU DROIT (formulaire) ══ -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box" style="max-width:460px;">
+
+      <!-- En-tête -->
+      <div class="auth-form-header">
+        <h1 class="auth-form-title">Konto eröffnen</h1>
+        <p class="auth-form-sub">Erstellen Sie Ihr kostenloses NordBank-Konto — in weniger als 3 Minuten.</p>
+      </div>
+
+      <!-- Alertes -->
+      <div class="alert alert-danger"  id="registerAlert"></div>
+      <div class="alert alert-success" id="registerSuccess"></div>
+
+      <!-- Formulaire d'inscription -->
+      <div id="registerFormWrap">
+
+        <!-- Prénom + Nom -->
+        <div class="form-grid-2">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="firstName">Vorname</label>
+            <input
+              type="text"
+              id="firstName"
+              class="form-input"
+              placeholder="Max"
+              autocomplete="given-name"
+              autofocus
+            />
+            <div class="field-error" id="firstNameError"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="lastName">Nachname</label>
+            <input
+              type="text"
+              id="lastName"
+              class="form-input"
+              placeholder="Mustermann"
+              autocomplete="family-name"
+            />
+            <div class="field-error" id="lastNameError"></div>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div style="margin-bottom:18px;"></div>
+
+        <!-- E-mail -->
+        <div class="form-group">
+          <label class="form-label" for="email">E-Mail-Adresse</label>
+          <input
+            type="email"
+            id="email"
+            class="form-input"
+            placeholder="max@mustermann.de"
+            autocomplete="email"
+          />
+          <div class="field-error" id="emailError"></div>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="form-group">
+          <label class="form-label" for="phone">Telefonnummer <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text3);">(optional)</span></label>
+          <input
+            type="tel"
+            id="phone"
+            class="form-input"
+            placeholder="+49 170 1234567"
+            autocomplete="tel"
+          />
+        </div>
+
+        <!-- Mot de passe -->
+        <div class="form-group">
+          <label class="form-label" for="password">Passwort</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="Mindestens 8 Zeichen"
+              autocomplete="new-password"
+              oninput="checkPasswordStrength(this.value)"
+            />
+            <button type="button" class="input-icon" id="togglePwd1" aria-label="Passwort anzeigen">👁</button>
+          </div>
+          <!-- Indicateur de force -->
+          <div class="pwd-strength" id="pwdStrength">
+            <div class="pwd-strength-bar">
+              <div class="pwd-strength-fill" id="pwdStrengthBar"></div>
+            </div>
+            <div class="pwd-strength-label" id="pwdStrengthLabel"></div>
+          </div>
+          <div class="field-error" id="passwordError"></div>
+        </div>
+
+        <!-- Confirmation mot de passe -->
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Passwort bestätigen</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="confirmPassword"
+              class="form-input"
+              placeholder="Passwort wiederholen"
+              autocomplete="new-password"
+            />
+            <button type="button" class="input-icon" id="togglePwd2" aria-label="Passwort anzeigen">👁</button>
+          </div>
+          <div class="field-error" id="confirmPasswordError"></div>
+        </div>
+
+        <!-- Conditions d'utilisation -->
+        <div class="form-group">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="acceptTerms"/>
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">
+              Ich akzeptiere die <a href="#">Allgemeinen Geschäftsbedingungen</a> und habe die <a href="#">Datenschutzerklärung</a> gelesen.
+            </span>
+          </label>
+          <div class="field-error" id="termsError"></div>
+        </div>
+
+        <!-- Bouton inscription -->
+        <button class="btn btn-primary btn-full btn-lg" id="registerBtn" onclick="handleRegister()">
+          Konto kostenlos eröffnen →
+        </button>
+
+      </div>
+
+      <!-- Message de succès (caché par défaut) -->
+      <div id="successWrap" style="display:none; text-align:center; padding:20px 0;">
+        <div style="font-size:3rem; margin-bottom:16px;">✅</div>
+        <h3 style="font-family:'Sora',sans-serif; font-size:1.3rem; font-weight:800; color:var(--mint); margin-bottom:10px;">
+          Konto erfolgreich erstellt!
+        </h3>
+        <p style="font-size:0.875rem; color:var(--text2); line-height:1.6; margin-bottom:24px;">
+          Wir haben Ihnen eine Bestätigungs-E-Mail gesendet. Bitte überprüfen Sie Ihren Posteingang und klicken Sie auf den Bestätigungslink.
+        </p>
+        <a href="login.html" class="btn btn-primary">Jetzt anmelden →</a>
+      </div>
+
+      <!-- Lien vers connexion -->
+      <div class="auth-nav-link">
+        Bereits ein Konto?
+        <a href="login.html">Hier anmelden</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="js/config.js"></script>
+<script>
+  /* ── Rediriger si déjà connecté ── */
+  Auth.requireGuest();
+
+  /* ── Toggle visibilité des mots de passe ── */
+  function setupToggle(btnId, inputId) {
+    document.getElementById(btnId).addEventListener('click', function () {
+      const input = document.getElementById(inputId);
+      const hidden = input.type === 'password';
+      input.type = hidden ? 'text' : 'password';
+      this.textContent = hidden ? '🙈' : '👁';
+    });
+  }
+  setupToggle('togglePwd1', 'password');
+  setupToggle('togglePwd2', 'confirmPassword');
+
+  /* ── Indicateur de force du mot de passe ── */
+  function checkPasswordStrength(value) {
+    const wrap  = document.getElementById('pwdStrength');
+    const bar   = document.getElementById('pwdStrengthBar');
+    const label = document.getElementById('pwdStrengthLabel');
+
+    if (!value) {
+      wrap.classList.remove('show');
+      return;
+    }
+
+    wrap.classList.add('show');
+    const strength = Validate.passwordStrength(value);
+
+    const configs = {
+      0: { width: '20%',  cls: 'strength-weak',   text: '⚠️ Zu schwach' },
+      1: { width: '40%',  cls: 'strength-weak',   text: '⚠️ Schwach' },
+      2: { width: '70%',  cls: 'strength-medium', text: '⚡ Mittel — noch besser möglich' },
+      3: { width: '100%', cls: 'strength-strong', text: '✅ Starkes Passwort' },
+    };
+
+    const cfg = configs[strength] || configs[0];
+    bar.style.width = cfg.width;
+    bar.className = `pwd-strength-fill ${cfg.cls}`;
+    label.textContent = cfg.text;
+  }
+
+  /* ── Validation et effacement des erreurs de champ ── */
+  function clearError(fieldId, errorId) {
+    const field = document.getElementById(fieldId);
+    const error = document.getElementById(errorId);
+    if (field)  field.classList.remove('error');
+    if (error)  error.classList.remove('show');
+  }
+
+  function showFieldError(fieldId, errorId, message) {
+    const field = document.getElementById(fieldId);
+    const error = document.getElementById(errorId);
+    if (field)  field.classList.add('error');
+    if (error) {
+      error.textContent = message;
+      error.classList.add('show');
+    }
+    return false;
+  }
+
+  /* ── Soumission du formulaire d'inscription ── */
+  async function handleRegister() {
+    /* Masquer toutes les erreurs */
+    ['firstName','lastName','email','password','confirmPassword'].forEach((f, i) => {
+      clearError(f, `${f}Error`);
+    });
+    document.getElementById('registerAlert').classList.remove('show');
+    document.getElementById('termsError').classList.remove('show');
+
+    /* Récupérer les valeurs */
+    const firstName       = document.getElementById('firstName').value.trim();
+    const lastName        = document.getElementById('lastName').value.trim();
+    const email           = document.getElementById('email').value.trim().toLowerCase();
+    const phone           = document.getElementById('phone').value.trim();
+    const password        = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const acceptTerms     = document.getElementById('acceptTerms').checked;
+    const btn             = document.getElementById('registerBtn');
+
+    /* Validation champ par champ */
+    let valid = true;
+
+    if (!firstName || firstName.length < 2) {
+      showFieldError('firstName', 'firstNameError', 'Vorname muss mindestens 2 Zeichen haben.');
+      valid = false;
+    }
+    if (!lastName || lastName.length < 2) {
+      showFieldError('lastName', 'lastNameError', 'Nachname muss mindestens 2 Zeichen haben.');
+      valid = false;
+    }
+    if (!Validate.email(email)) {
+      showFieldError('email', 'emailError', 'Bitte geben Sie eine gültige E-Mail-Adresse ein.');
+      valid = false;
+    }
+    if (!Validate.password(password)) {
+      showFieldError('password', 'passwordError', 'Passwort muss mindestens 8 Zeichen, eine Großbuchstabe und eine Zahl enthalten.');
+      valid = false;
+    }
+    if (password !== confirmPassword) {
+      showFieldError('confirmPassword', 'confirmPasswordError', 'Die Passwörter stimmen nicht überein.');
+      valid = false;
+    }
+    if (!acceptTerms) {
+      const termsErr = document.getElementById('termsError');
+      termsErr.textContent = 'Bitte akzeptieren Sie die AGB, um fortzufahren.';
+      termsErr.classList.add('show');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    /* Mise en état de chargement */
+    UI.setLoading(btn, true);
+
+    /* Appel API d'inscription */
+    const payload = { firstName, lastName, email, password, confirmPassword };
+    if (phone) payload.phone = phone;
+
+    const res = await Api.post('/auth/register', payload);
+
+    UI.setLoading(btn, false, 'Konto kostenlos eröffnen →');
+
+    if (!res) {
+      UI.showAlert('registerAlert', 'Keine Verbindung zum Server. Bitte versuchen Sie es erneut.');
+      return;
+    }
+
+    if (res.ok && res.data.success) {
+      /* Masquer le formulaire et afficher le succès */
+      document.getElementById('registerFormWrap').style.display = 'none';
+      document.getElementById('successWrap').style.display = 'block';
+      document.querySelector('.auth-nav-link').style.display = 'none';
+    } else {
+      UI.showAlert('registerAlert', res.data.message || 'Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.');
+    }
+  }
+
+  /* ── Soumettre avec Entrée sur le dernier champ ── */
+  document.getElementById('confirmPassword').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleRegister();
+  });
+</script>
+</body>
+</html>
